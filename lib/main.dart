@@ -842,7 +842,7 @@ class _RecordTablePageState extends State<RecordTablePage> {
     String restoreMode = 'merge';
     String? errorMessage;
     final todayStr = DateTime.now().toIso8601String().split('T').first;
-    final defaultFileName = '日本酒リスト_バックアップ_$todayStr.json';
+    final defaultFileName = 'マイリスト_バックアップ_$todayStr.json';
 
     await showDialog(
       context: context,
@@ -1160,7 +1160,7 @@ class _RecordTablePageState extends State<RecordTablePage> {
                       items: const [
                         DropdownMenuItem(
                           value: 'sake',
-                          child: Text('日本酒リストテンプレート（銘柄・読み方・蔵元・都道府県・評価など）'),
+                          child: Text('マイリストテンプレート（銘柄・読み方・蔵元・都道府県・評価など）'),
                         ),
                         DropdownMenuItem(
                           value: 'blank',
