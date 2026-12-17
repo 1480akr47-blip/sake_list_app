@@ -417,7 +417,7 @@ class _RecordTablePageState extends State<RecordTablePage> {
     const defaultId = 'table_sake_1';
     setState(() {
       _tables = <Map<String, dynamic>>[
-        _createDefaultSakeTable(defaultId, '日本酒テイスティングリスト'),
+        _createDefaultSakeTable(defaultId, '日本酒リスト'),
       ];
       _activeTableId = defaultId;
       _lastBackupDate = savedBackupDate;
