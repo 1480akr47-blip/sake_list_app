@@ -1841,7 +1841,7 @@ class _RecordTablePageState extends State<RecordTablePage> {
                         return _buildHybridComboField(
                           controller: ctrl,
                           label: label,
-                          hintText: '直接入力（例: 海外 / カリフォルニア）または▼から選択',
+                          hintText: '直接入力または▼から選択',
                           options: options,
                           setDialogState: setDialogState,
                         );
