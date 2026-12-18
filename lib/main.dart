@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() {
   runApp(const MyApp());
@@ -116,7 +117,16 @@ class _MyAppState extends State<MyApp> {
     final isDark = bgPreset['isDark'] as bool;
 
     return MaterialApp(
-      title: '日本酒・カスタムリスト',
+      title: 'マイリスト',
+      locale: const Locale('ja', 'JP'),
+  supportedLocales: const [
+    Locale('ja', 'JP'),
+  ],
+  localizationsDelegates: const [
+    GlobalMaterialLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+  ],
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         dragDevices: {
           PointerDeviceKind.mouse,
