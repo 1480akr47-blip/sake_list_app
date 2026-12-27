@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>マイリスト 使い方ガイド</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --sub: #6b7280;
+      --accent: #2c4a6e;
+      --accent-soft: #eef3f8;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      margin-bottom: 20px;
+    }
+
+    header img.app-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 22px;
+      margin: 0 0 8px;
+      color: var(--accent);
+    }
+
+    header p {
+      font-size: 14px;
+      color: var(--sub);
+      margin: 0 0 18px;
+    }
+
+    .btn-open {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 15px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(44, 74, 110, 0.25);
+    }
+
+    .toc {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+
+    .toc ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .toc a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    section.card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    section.card h2 {
+      font-size: 18px;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .step {
+      margin-bottom: 22px;
+    }
+
+    .step:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .step h3 {
+      font-size: 16px;
+      margin: 0 0 6px;
+    }
+
+    .step p {
+      font-size: 14.5px;
+      margin: 0 0 10px;
+    }
+
+    .shot {
+      width: 100%;
+      max-width: 320px;
+      display: block;
+      margin: 10px auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .note {
+      background: #fff8e6;
+      border-left: 4px solid #f59e0b;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--sub);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ヘッダー -->
+    <header>
+      <img src="icons/Icon-192.png" alt="マイリスト アイコン" class="app-icon" />
+      <h1>マイリスト 使い方ガイド</h1>
+      <p>iPhoneのホーム画面に追加して、<br />いつでも手軽に使えるリスト管理アプリです。</p>
+      <a href="./" class="btn-open">マイリストを開く</a>
+    </header>
+
+    <!-- 目次 -->
+    <nav class="toc">
+      <div class="toc-title">もくじ</div>
+      <ul>
+        <li><a href="#setup">1. はじめに（ホーム画面に追加）</a></li>
+        <li><a href="#basic">2. リストの追加・編集</a></li>
+        <li><a href="#backup">3. データの保存・バックアップ</a></li>
+        <li><a href="#faq">4. 困ったときは（よくある質問）</a></li>
+      </ul>
+    </nav>
+
+    <!-- 1. 初回セットアップ -->
+    <section id="setup" class="card">
+      <h2>1. はじめに（ホーム画面に追加）</h2>
+
+      <div class="step">
+        <span class="step-badge">STEP 1</span>
+        <h3>Safari でアプリを開く</h3>
+        <p>上の「マイリストを開く」ボタン（または共有されたURL）を <strong>Safari</strong> で開きます。</p>
+        <!-- 画像を入れる場合は下のコメントを外してファイル名を合わせてください -->
+        <!-- <img src="manual_images/step1_safari.png" alt="Safariで開いた画面" class="shot" /> -->
+      </div>
+
+      <div class="step">
+        <span class="step-badge">STEP 2</span>
+        <h3>共有ボタンをタップ</h3>
+        <p>画面の下側にある <strong>共有ボタン（四角から上矢印が出ているマーク）</strong> をタップします。</p>
+        <!-- <img src="manual_images/step2_share.png" alt="共有ボタン" class="shot" /> -->
+      </div>
+
+      <div class="step">
+        <span class="step-badge">STEP 3</span>
+        <h3>「ホーム画面に追加」を選ぶ</h3>
+        <p>メニューを下にスクロールして <strong>「ホーム画面に追加」</strong> をタップし、右上の <strong>「追加」</strong> を押します。</p>
+        <!-- <img src="manual_images/step3_add.png" alt="ホーム画面に追加" class="shot" /> -->
+        <div class="note">
+          これでホーム画面に「マイリスト」のアイコンが追加され、次からはアプリと同じようにすぐ開けます。
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 基本操作 -->
+    <section id="basic" class="card">
+      <h2>2. リストの追加・編集</h2>
+
+      <div class="step">
+        <h3>新しいリストを作る</h3>
+        <p>ここにリスト追加の手順を書きます（例：右下の「＋」ボタンから新しいリストを作成できます）。</p>
+        <!-- <img src="manual_images/basic_add.png" alt="リストの追加画面" class="shot" /> -->
+      </div>
+
+      <div class="step">
+        <h3>行や列を追加・編集する</h3>
+        <p>セルをタップすると文字を入力・編集できます。行や列も自由に追加できます。</p>
+        <img src="manual_images/retsuedit.png" alt="表の編集画面" class="shot" /> 
+      </div>
+    </section>
+
+    <!-- 3. バックアップ -->
+    <section id="backup" class="card">
+      <h2>3. データの保存・バックアップ</h2>
+      <p>入力したデータは、お使いの iPhone の中にだけ保存されます（他の人に見られることはありません）。</p>
+      <p>機種変更するときや、万が一に備えるときは、アプリ内のメニューから <strong>CSV出力 / バックアップ</strong> を行ってください。</p>
+      <img src="manual_images/backup.png" alt="バックアップ画面" class="shot" />
+      <div class="note">
+        <strong>注意：</strong>Safariの「履歴とWebサイトデータを消去」を行うとアプリ内のデータも消えてしまいます。大切なデータはときどきバックアップを取っておくと安心です。
+      </div>
+    </section>
+
+    <!-- 4. 各種設定 -->
+    <section id="backup" class="card">
+      <h2>4. 項目名ごとにできること</h2>
+      <strong>1.特定の名称の項目では、記録を追加する時に内容が選択できます。</strong>
+      <img src="manual_images/pref.png" alt="設定画面" class="shot" />
+      <img src="manual_images/name.png" alt="設定画面" class="shot" />
+      <p>この欄に無い物でも入力でき、その内容も欄に自動的に追加され、次から入力する必要が無くなります。</p>
+      
+      <strong>2.「評価」と設定すると、☆の五段階評価ができます。</strong>
+      <img src="manual_images/hyoka.png" alt="設定画面" class="shot" />
+      <strong>3.他にも....</strong>
+      <p>画面の色を変えることができるので、好きな色に設定してみてください。もし、他の色も追加してほしい場合はお問い合わせください。</p>
+      <img src="manual_images/color_set.png" alt="設定画面" class="shot" />
+      
+      </div>
+    </section>
+
+    <!-- 5. よくある質問 -->
+    <section id="faq" class="card">
+      <h2>5. 困ったときは（よくある質問）</h2>
+      <div class="step">
+        <h3>Q. アプリが更新されたらどうすればいい？</h3>
+        <p>ホーム画面のアプリを一度完全に閉じてから開き直すと、自動で最新版になります。</p>
+      </div>
+      <div class="step">
+        <h3>Q. 画面が変わらないときは？</h3>
+        <p>Safari で直接 URL を開いて再読み込み（更新ボタン）を押すと、最新表示に切り替わります。</p>
+        <h3>Q. それ以外に困った時は？</h3>
+        <p>作成者に直接お問い合わせください。</p>
+      </div>
+    </section>
+
+    <footer>
+      マイリスト 使い方ガイド
+    </footer>
+  </div>
+</body>
+</html>
