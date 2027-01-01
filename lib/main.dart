@@ -1,3 +1,4 @@
+import 'image_cell.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
@@ -8,6 +9,8 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+
+
 
 void main() {
   runApp(const MyApp());
@@ -581,6 +584,21 @@ class _RecordTablePageState extends State<RecordTablePage> {
   }
 
   Widget _buildCellWidget(String label, String rawValue) {
+    if (isImageBase64(rawValue)) {
+      final bytes = decodeBase64Image(rawValue);
+      if (bytes != null) {
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(6),
+          child: Image.memory(
+            bytes,
+            width: 40,
+            height: 40,
+            fit: BoxFit.cover,
+          ),
+        );
+      }
+    }
+
     if (label.contains('評価')) {
       final score = int.tryParse(rawValue.trim());
       if (score != null && score >= 1 && score <= 5) {
@@ -634,8 +652,9 @@ class _RecordTablePageState extends State<RecordTablePage> {
 
         final chipItems = <Map<String, dynamic>>[];
         final noteItems = <Map<String, dynamic>>[];
+        final imageItems = <Map<String, dynamic>>[];
 
-        for (int i = 1; i < _columns.length; i++) {
+                for (int i = 1; i < _columns.length; i++) {
           final cm = _columns[i];
           final cId = cm['id'].toString();
           final cLabel = (cm['label'] ?? '').toString();
@@ -643,6 +662,14 @@ class _RecordTablePageState extends State<RecordTablePage> {
 
           final val = (record[cId] ?? '').trim();
           if (val.isEmpty) continue;
+
+          // 列名に「画像」「写真」を含むか、画像データなら imageItems へ
+          if (cLabel.contains('画像') || cLabel.contains('写真') || isImageBase64(val)) {
+            if (isImageBase64(val)) {
+              imageItems.add({'label': cLabel, 'value': val});
+            }
+            continue;
+          }
 
           final isNote = cLabel.contains('メモ') ||
               cLabel.contains('印象') ||
@@ -653,6 +680,8 @@ class _RecordTablePageState extends State<RecordTablePage> {
             chipItems.add({'label': cLabel, 'value': val});
           }
         }
+
+        
 
         return Card(
           margin: const EdgeInsets.only(bottom: 10),
@@ -702,6 +731,27 @@ class _RecordTablePageState extends State<RecordTablePage> {
                       ],
                     ],
                   ),
+                  if (imageItems.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: imageItems.map((m) {
+                        final bytes = decodeBase64Image(m['value'].toString());
+                        if (bytes == null) return const SizedBox.shrink();
+                        return ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: Image.memory(
+                            bytes,
+                            width: 64,
+                            height: 64,
+                            fit: BoxFit.cover,
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                  
                   if (chipItems.isNotEmpty) ...[
                     const SizedBox(height: 10),
                     Wrap(
@@ -1328,7 +1378,9 @@ class _RecordTablePageState extends State<RecordTablePage> {
     for (final record in _records) {
       final rowLine = _columns.map((col) {
         final colId = col['id'].toString();
-        return _escapeCsvCell((record[colId] ?? '').toString());
+        final raw = (record[colId] ?? '').toString();
+        final exportVal = isImageBase64(raw) ? '[画像]' : raw;
+        return _escapeCsvCell(exportVal);
       }).join(',');
       buffer.writeln(rowLine);
     }
@@ -1881,6 +1933,40 @@ class _RecordTablePageState extends State<RecordTablePage> {
                         );
                       }
 
+                                            // 「画像」または「写真」を含む列だけ画像専用にする
+                      if (label.contains('画像') || label.contains('写真')) {
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: InputDecorator(
+                            decoration: InputDecoration(
+                              labelText: label,
+                              border: const OutlineInputBorder(),
+                            ),
+                            child: Row(
+                              children: [
+                                ImageCell(
+                                  base64Image: ctrl.text,
+                                  onChanged: (newBase64) {
+                                    setDialogState(() {
+                                      ctrl.text = newBase64;
+                                    });
+                                  },
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Text(
+                                    isImageBase64(ctrl.text)
+                                        ? '画像をタップして拡大・変更・削除'
+                                        : 'アイコンをタップして写真を選択',
+                                    style: const TextStyle(fontSize: 12),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      }
+
                       final isMultiLine = label.contains('メモ') ||
                           label.contains('印象') ||
                           label.contains('感想');
@@ -1961,6 +2047,7 @@ class _RecordTablePageState extends State<RecordTablePage> {
   Future<void> _openAddColumnDialog() async {
     final controller = TextEditingController();
     const quickSuggestions = [
+      '画像',
       '酒米（原料米）',
       '酵母',
       '日本酒度',
